@@ -76,7 +76,7 @@ export function Cabecalho() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 ${aberto ? "z-[60]" : "z-40"} transition-[background-color,box-shadow,color] duration-500 ${
+      className={`fixed inset-x-0 top-0 ${aberto ? "z-[2147483647]" : "z-40"} transition-[background-color,box-shadow,color] duration-500 ${
         sobreFoto ? "bg-transparent text-white" : "bg-creme/95 text-tinta shadow-[0_1px_0_rgba(32,61,44,0.08)] backdrop-blur-md"
       }`}
     >

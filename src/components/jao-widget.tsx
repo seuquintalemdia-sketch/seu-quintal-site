@@ -66,13 +66,13 @@ export function JaoWidget() {
   if (caminho.startsWith("/painel")) return null;
 
   return (
-    <div className="fixed bottom-20 right-4 z-50 flex flex-col items-end gap-3 md:right-6">
+    <div className="fixed bottom-4 right-4 z-[2147483646] flex flex-col items-end gap-3 md:bottom-6 md:right-6">
       {aberto ? (
         <div
           id={idPainel}
           role="dialog"
           aria-label={`Conversar com o ${EMPRESA.assistente}`}
-          className="max-h-[calc(100svh-10.5rem)] w-[min(92vw,380px)] origin-bottom-right animate-sobe overflow-y-auto rounded-[26px] bg-creme shadow-[0_30px_80px_-20px_rgba(21,42,30,0.55)] ring-1 ring-mata/10"
+          className="max-h-[calc(100svh-6.5rem)] w-[min(92vw,380px)] origin-bottom-right animate-sobe overflow-y-auto rounded-[26px] bg-creme shadow-[0_30px_80px_-20px_rgba(21,42,30,0.55)] ring-1 ring-mata/10"
         >
           <div className="flex items-center gap-3 bg-mata px-5 py-4 text-white">
             <span className="relative inline-flex size-11 items-center justify-center rounded-full bg-white">
