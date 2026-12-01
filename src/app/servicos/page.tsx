@@ -29,17 +29,6 @@ export default function Servicos() {
         <BotaoJao pagina="/servicos" texto={VISITA.texto} rotulo={VISITA.rotulo} />
       </CabecaPagina>
 
-      <nav aria-label="Grupos de serviços" className="sticky top-20 z-30 border-b border-mata/10 bg-creme/95 backdrop-blur md:top-24">
-        <ul className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-5 py-3 md:px-8">
-          {SERVICOS.map((s) => (
-            <li key={s.id} className="shrink-0">
-              <a href={`#${s.id}`} className="block rounded-full px-4 py-2 text-[13px] font-medium text-tinta/70 transition-colors hover:bg-mata hover:text-white">
-                {s.nome}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
 
       {ORDEM.map((g) => (
         <section key={g} className={g === "imovel" ? "bg-white py-24" : "bg-creme py-24"}>
@@ -47,7 +36,7 @@ export default function Servicos() {
             <p className="rotulo revela text-concreto">{GRUPOS[g]}</p>
             <div className="mt-10 space-y-24">
               {SERVICOS.filter((s) => s.grupo === g).map((s, i) => (
-                <article key={s.id} id={s.id} className="grid scroll-mt-44 items-center gap-10 lg:grid-cols-2 lg:gap-20">
+                <article key={s.id} id={s.id} className="grid scroll-mt-28 md:scroll-mt-32 items-center gap-10 lg:grid-cols-2 lg:gap-20">
                   <div className={`revela relative aspect-[5/4] overflow-hidden rounded-[22px] ${i % 2 ? "lg:order-2" : ""}`}>
                     <Image src={s.foto.src} alt={s.foto.alt} style={{ objectPosition: s.foto.posicao }} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
                   </div>
