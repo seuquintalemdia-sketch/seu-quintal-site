@@ -3,15 +3,13 @@ import Image from "next/image";
 import { BotaoJao, VISITA } from "@/components/botao-jao";
 import { CabecaPagina } from "@/components/cabeca-pagina";
 import { FOTOS } from "@/content/fotos";
-import { EMPRESA, GRUPOS, type GrupoServico, SERVICOS } from "@/content/site";
+import { CATEGORIAS, EMPRESA, servicosDa } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Serviços",
   description:
-    "Roçagem de terrenos e lotes, capina e corte de grama, limpeza de quintais, limpeza pós-obra, montagem de móveis, manutenção periódica, fotografia, filmagem com drone, preparação e divulgação de imóveis em Itaguaí e região.",
+    "Limpezas de terrenos e quintais (roçagem, capina, corte de grama e manutenção periódica), limpeza pós-obra, montagem de móveis, preparação de imóveis para venda e divulgação imobiliária com fotos e drone em Itaguaí e região.",
 };
-
-const ORDEM: GrupoServico[] = ["terreno", "imovel", "imagem"];
 
 export default function Servicos() {
   return (
@@ -30,35 +28,36 @@ export default function Servicos() {
       </CabecaPagina>
 
 
-      {ORDEM.map((g) => (
-        <section key={g} className={g === "imovel" ? "bg-white py-24" : "bg-creme py-24"}>
-          <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <p className="rotulo revela text-concreto">{GRUPOS[g]}</p>
-            <div className="mt-10 space-y-24">
-              {SERVICOS.filter((s) => s.grupo === g).map((s, i) => (
-                <article key={s.id} id={s.id} className="grid scroll-mt-28 md:scroll-mt-32 items-center gap-10 lg:grid-cols-2 lg:gap-20">
-                  <div className={`revela relative aspect-[5/4] overflow-hidden rounded-[22px] ${i % 2 ? "lg:order-2" : ""}`}>
-                    <Image src={s.foto.src} alt={s.foto.alt} style={{ objectPosition: s.foto.posicao }} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-                  </div>
-                  <div className="revela">
-                    <h2 className="titulo text-[clamp(2.2rem,4vw,3.4rem)]">{s.nome}</h2>
-                    <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-tinta/65">{s.resumo}</p>
-                    <ul className="mt-8 divide-y divide-mata/10 border-y border-mata/10">
-                      {s.itens.map((it) => (
-                        <li key={it} className="flex items-center gap-4 py-4 text-[15px]">
-                          <span className="size-1.5 rounded-full bg-capim" aria-hidden="true" />
-                          {it}
-                        </li>
-                      ))}
-                    </ul>
-                    <BotaoJao pagina={`/servicos#${s.id}`} texto={s.mensagem} rotulo="Conversar sobre este serviço" variante="mata" className="mt-8" />
-                  </div>
-                </article>
-              ))}
+      {CATEGORIAS.map((c, i) => {
+        const servicos = servicosDa(c);
+        // Grupo com um serviço só: lista o que ele inclui. Com vários: lista os serviços, cada um com âncora própria.
+        const itens = servicos.length === 1 ? servicos[0].itens.map((t) => ({ id: undefined, nome: t, texto: "" })) : servicos.map((s) => ({ id: s.id === c.id ? undefined : s.id, nome: s.nome, texto: s.resumo }));
+        return (
+          <section key={c.id} id={c.id} className={`scroll-mt-20 py-24 md:scroll-mt-24 ${i % 2 ? "bg-white" : "bg-creme"}`}>
+            <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">
+              <div className={`revela relative aspect-[5/4] overflow-hidden rounded-[22px] ${i % 2 ? "lg:order-2" : ""}`}>
+                <Image src={c.foto.src} alt={c.foto.alt} style={{ objectPosition: c.foto.posicao }} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              </div>
+              <div className="revela">
+                <h2 className="titulo text-[clamp(2.2rem,4vw,3.4rem)]">{c.nome}</h2>
+                <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-tinta/65">{c.resumo}</p>
+                <ul className="mt-8 divide-y divide-mata/10 border-y border-mata/10">
+                  {itens.map((it) => (
+                    <li key={it.nome} id={it.id} className="scroll-mt-28 py-4 md:scroll-mt-32">
+                      <p className="flex items-center gap-4 text-[15px] font-medium">
+                        <span className="size-1.5 shrink-0 rounded-full bg-capim" aria-hidden="true" />
+                        {it.nome}
+                      </p>
+                      {it.texto ? <p className="mt-1 pl-[22px] text-[14px] leading-relaxed text-tinta/60">{it.texto}</p> : null}
+                    </li>
+                  ))}
+                </ul>
+                <BotaoJao pagina={`/servicos#${c.id}`} texto={c.mensagem} rotulo="Conversar sobre este serviço" variante="mata" className="mt-8" />
+              </div>
             </div>
-          </div>
-        </section>
-      ))}
+          </section>
+        );
+      })}
 
       <section className="bg-mata py-24 text-white">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 md:px-8 lg:flex-row lg:items-end">

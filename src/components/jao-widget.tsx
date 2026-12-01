@@ -66,7 +66,7 @@ export function JaoWidget() {
   if (caminho.startsWith("/painel")) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-[2147483646] flex flex-col items-end gap-3 md:bottom-6 md:right-6">
+    <div className="fixed bottom-3 right-4 z-[2147483646] flex flex-col items-end gap-3">
       {aberto ? (
         <div
           id={idPainel}
@@ -146,17 +146,16 @@ export function JaoWidget() {
         }}
         aria-expanded={aberto}
         aria-controls={aberto ? idPainel : undefined}
-        className="group flex items-center gap-3 rounded-full bg-mata py-2 pl-2 pr-2 text-white shadow-[0_18px_40px_-14px_rgba(21,42,30,0.7)] ring-1 ring-white/10 transition-transform duration-300 hover:-translate-y-0.5 sm:pr-5"
+        className="group flex min-w-[208px] items-center gap-3 rounded-full bg-mata py-2 pl-2 pr-5 text-white shadow-[0_18px_40px_-14px_rgba(21,42,30,0.7)] ring-1 ring-white/10"
       >
         <span className="relative inline-flex size-11 items-center justify-center rounded-full bg-white">
           <Image src="/icone.png" alt="" width={64} height={64} className="size-7 object-contain" />
           <span className="absolute -right-0.5 -top-0.5 size-3 rounded-full border-2 border-mata bg-capim" aria-hidden="true" />
         </span>
-        <span className="hidden text-left sm:block">
+        <span className="block text-left">
           <span className="block text-[11px] uppercase tracking-[0.18em] text-white/60">Assistente virtual</span>
           <span className="block text-[15px] font-semibold leading-tight">{aberto ? "Fechar conversa" : `Fala com o ${EMPRESA.assistente}`}</span>
         </span>
-        <span className="sr-only sm:hidden">{aberto ? "Fechar conversa" : `Fala com o ${EMPRESA.assistente}`}</span>
       </button>
     </div>
   );

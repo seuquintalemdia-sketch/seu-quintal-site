@@ -5,13 +5,14 @@ import { JaoWidget } from "@/components/jao-widget";
 import { Revelador } from "@/components/revelador";
 import { Rodape } from "@/components/rodape";
 import { EMPRESA } from "@/content/site";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"], variable: "--font-cormorant", display: "swap" });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(EMPRESA.site),
+  metadataBase: new URL(SITE_URL),
   title: { default: "Seu Quintal em Dia — Limpeza, manutenção e valorização de imóveis em Itaguaí", template: "%s · Seu Quintal em Dia" },
   description:
     "Roçagem, capina, limpeza de quintais, limpeza pós-obra, montagem de móveis, manutenção periódica, fotografia, filmagem com drone e divulgação de imóveis em Itaguaí e região. Fala com o Jão no WhatsApp.",

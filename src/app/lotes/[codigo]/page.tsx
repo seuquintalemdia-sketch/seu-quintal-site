@@ -5,9 +5,9 @@ import { BotaoJao } from "@/components/botao-jao";
 import { CartaoLote } from "@/components/cartao-lote";
 import { Galeria } from "@/components/galeria";
 import { LoteAereo } from "@/components/lote-aereo";
-import { VideoYoutube } from "@/components/video-youtube";
 import { areaTexto, precoTexto, STATUS_TEXTO, TIPO_TEXTO } from "@/content/lotes";
 import { acharImovel, listarImoveis } from "@/lib/imoveis";
+import { SITE_URL } from "@/lib/site-url";
 import { EMPRESA } from "@/content/site";
 
 /** Atualiza a página do imóvel a cada minuto (e na hora, quando a equipe salva no painel). */
@@ -20,11 +20,20 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/lotes/[codigo]">): Promise<Metadata> {
   const { codigo } = await props.params;
   const lote = await acharImovel(codigo);
-  if (!lote) return { title: "Imóvel não encontrado" };
+  if (!lote) return { title: "Imóvel não encontrado", robots: { index: false } };
+  // Prévia do link (WhatsApp, redes): título, texto e a FOTO PRINCIPAL REAL deste imóvel,
+  // com endereço absoluto. Nada de logomarca genérica. Sem foto, fica sem imagem.
+  const url = `${SITE_URL}/lotes/${encodeURIComponent(lote.codigo)}`;
+  const titulo = `${lote.titulo} — ${lote.bairro || lote.cidade}`;
+  const tipo = lote.tipo ? TIPO_TEXTO[lote.tipo] : "Imóvel";
+  const descricao = lote.resumo || `${tipo} à venda em ${[lote.bairro, lote.cidade].filter(Boolean).join(", ")}. Veja fotos, vídeo e detalhes.`;
+  const imagens = lote.fotos[0] ? [{ url: lote.fotos[0], alt: lote.titulo }] : undefined;
   return {
-    title: `${lote.titulo} — ${lote.bairro}`,
-    description: [lote.resumo, areaTexto(lote.areaM2) && `${areaTexto(lote.areaM2)} em ${lote.bairro}, ${lote.cidade}.`].filter(Boolean).join(" "),
-    openGraph: lote.fotos[0] ? { images: [lote.fotos[0]] } : undefined,
+    title: titulo,
+    description: descricao,
+    alternates: { canonical: url },
+    openGraph: { type: "website", locale: "pt_BR", siteName: "Seu Quintal em Dia", url, title: titulo, description: descricao, images: imagens },
+    twitter: { card: imagens ? "summary_large_image" : "summary", title: titulo, description: descricao, images: imagens?.map((i) => i.url) },
   };
 }
 
@@ -71,14 +80,15 @@ export default async function PaginaLote(props: PageProps<"/lotes/[codigo]">) {
 
           <div className="mt-10 grid gap-12 lg:grid-cols-[1.75fr_1fr]">
             <div className="space-y-14">
-              {lote.fotos.length ? (
-                <Galeria fotos={lote.fotos} titulo={lote.titulo} />
+              {lote.fotos.length || lote.youtube ? (
+                <Galeria fotos={lote.fotos} titulo={lote.titulo} youtube={lote.youtube} />
               ) : (
                 <div className="overflow-hidden rounded-[22px]">
                   <LoteAereo semente={lote.semente} titulo={lote.titulo} className="w-full" />
                 </div>
               )}
 
+              {lote.descricao.length ? (
               <section>
                 <h2 className="titulo text-[2.2rem]">Sobre o imóvel</h2>
                 <div className="mt-4 max-w-2xl space-y-4 text-[17px] leading-relaxed text-tinta/70">
@@ -87,7 +97,9 @@ export default async function PaginaLote(props: PageProps<"/lotes/[codigo]">) {
                   ))}
                 </div>
               </section>
+              ) : null}
 
+              {lote.caracteristicas.length ? (
               <section>
                 <h2 className="titulo text-[2.2rem]">Características</h2>
                 <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
@@ -99,14 +111,6 @@ export default async function PaginaLote(props: PageProps<"/lotes/[codigo]">) {
                   ))}
                 </ul>
               </section>
-
-              {lote.youtube ? (
-                <section>
-                  <h2 className="titulo text-[2.2rem]">Vídeo</h2>
-                  <div className="mt-6">
-                    <VideoYoutube id={lote.youtube} titulo={`Vídeo: ${lote.titulo}`} />
-                  </div>
-                </section>
               ) : null}
             </div>
 

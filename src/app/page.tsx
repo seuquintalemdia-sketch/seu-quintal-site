@@ -10,7 +10,7 @@ import { VideoYoutube } from "@/components/video-youtube";
 import { FOTOS } from "@/content/fotos";
 import { listarImoveis } from "@/lib/imoveis";
 import { TRABALHOS } from "@/content/portfolio";
-import { EMPRESA, FREQUENCIAS, PASSOS, PERGUNTAS, SERVICOS } from "@/content/site";
+import { CATEGORIAS, EMPRESA, FREQUENCIAS, PASSOS, PERGUNTAS } from "@/content/site";
 import { VIDEOS } from "@/content/videos";
 
 function Cabeca({ rotulo, titulo, texto, claro = false }: { rotulo: string; titulo: React.ReactNode; texto?: string; claro?: boolean }) {
@@ -89,13 +89,13 @@ export default async function Inicio() {
       <section id="servicos" className="scroll-mt-20 bg-creme pb-28">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <Cabeca rotulo="Serviços" titulo="O que fazemos pelo seu imóvel" texto="Do lado de fora, dentro de casa e na hora de vender. Cada serviço começa com uma conversa e uma visita técnica." />
-          <div className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {SERVICOS.map((s, i) => (
-              <div key={s.id} className="revela" style={{ ["--atraso" as string]: `${(i % 4) * 80}ms` }}>
-                <CartaoServico servico={s} pagina="/#servicos" />
+          <div className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {CATEGORIAS.map((s, i) => (
+              <div key={s.id} className="revela" style={{ ["--atraso" as string]: `${(i % 3) * 80}ms` }}>
+                <CartaoServico categoria={s} pagina="/#servicos" />
               </div>
             ))}
-            <div className="revela flex flex-col justify-between rounded-[22px] bg-mata p-8 text-white sm:col-span-2 lg:col-span-2">
+            <div className="revela flex flex-col justify-between rounded-[22px] bg-mata p-8 text-white">
               <div>
                 <p className="rotulo text-white/55">Não sabe por onde começar?</p>
                 <p className="titulo mt-4 text-[2.2rem]">Conte como está o seu imóvel. O {EMPRESA.assistente} te orienta.</p>

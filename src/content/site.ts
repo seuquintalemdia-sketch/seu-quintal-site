@@ -110,7 +110,7 @@ export const SERVICOS: Servico[] = [
     id: "preparacao",
     nome: "Preparação de imóveis para venda",
     resumo: "Limpeza, roçagem e cuidado visual para o imóvel causar boa impressão na primeira visita.",
-    itens: ["Limpeza e roçagem", "Pequenos cuidados de apresentação", "Fotos e vídeo para o anúncio"],
+    itens: ["Limpeza do imóvel e do terreno", "Montagem e desmontagem de móveis", "Pequenos cuidados de apresentação"],
     foto: FOTOS.venda,
     grupo: "imagem",
     mensagem: "Olá! Quero preparar meu imóvel para vender.",
@@ -125,6 +125,74 @@ export const SERVICOS: Servico[] = [
     mensagem: "Olá! Quero anunciar meu imóvel com vocês.",
   },
 ];
+
+/**
+ * Como os serviços aparecem para o cliente: 5 grupos, sem repetir o que é a mesma coisa
+ * (roçagem, capina e quintal são todos "limpezas"; foto e drone fazem parte da divulgação).
+ * Cada grupo aponta para os serviços de SERVICOS que ele reúne.
+ */
+export type Categoria = {
+  id: string;
+  nome: string;
+  /** Uma linha curta para o menu: o que tem dentro. */
+  inclui: string;
+  resumo: string;
+  foto: Foto;
+  servicos: string[];
+  mensagem: string;
+};
+
+export const CATEGORIAS: Categoria[] = [
+  {
+    id: "limpezas",
+    nome: "Limpezas diárias",
+    inclui: "Roçagem, capina, corte de grama e quintais",
+    resumo: "Roçagem de terrenos e lotes, capina, corte de grama e limpeza de quintais e áreas externas. Avulsa ou com manutenção periódica.",
+    foto: FOTOS.rocagem,
+    servicos: ["rocagem", "capina", "quintais", "manutencao"],
+    mensagem: "Olá! Preciso de uma limpeza no meu terreno ou quintal.",
+  },
+  {
+    id: "pos-obra",
+    nome: "Limpeza pós-obra",
+    inclui: "Casas e apartamentos depois de obra ou reforma",
+    resumo: "Casa ou apartamento depois de obra ou reforma, prontos para morar.",
+    foto: FOTOS.posObra,
+    servicos: ["pos-obra"],
+    mensagem: "Olá! Preciso de uma limpeza pós-obra.",
+  },
+  {
+    id: "moveis",
+    nome: "Montagem e desmontagem de móveis",
+    inclui: "Na mudança ou na chegada da loja",
+    resumo: "Móveis montados com cuidado, na mudança ou na chegada da loja.",
+    foto: FOTOS.moveis,
+    servicos: ["moveis"],
+    mensagem: "Olá! Preciso montar ou desmontar móveis.",
+  },
+  {
+    id: "preparacao",
+    nome: "Preparação de imóvel para venda",
+    inclui: "Limpeza, móveis e apresentação",
+    resumo: "Limpeza, montagem e desmontagem de móveis e cuidado visual para o imóvel causar boa impressão na primeira visita.",
+    foto: FOTOS.venda,
+    servicos: ["preparacao"],
+    mensagem: "Olá! Quero preparar meu imóvel para vender.",
+  },
+  {
+    id: "divulgacao",
+    nome: "Divulgação imobiliária",
+    inclui: "Fotografia, drone e vitrine",
+    resumo: "Fotografia profissional, filmagem com drone e página própria na nossa vitrine, com a manutenção em dia enquanto estiver à venda.",
+    foto: FOTOS.divulgacao,
+    servicos: ["fotografia", "drone", "divulgacao"],
+    mensagem: "Olá! Quero anunciar meu imóvel com vocês.",
+  },
+];
+
+export function servicosDa(c: Categoria): Servico[] {
+  return c.servicos.map((id) => SERVICOS.find((s) => s.id === id)).filter((s): s is Servico => Boolean(s));
+}
 
 /** Passo a passo real da contratação: a ordem importa (por isso é numerado). */
 export const PASSOS = [

@@ -2,22 +2,29 @@
 
 import type { Session } from "@supabase/supabase-js";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { STATUS_TEXTO, type StatusLote, TIPO_TEXTO, type TipoImovel } from "@/content/lotes";
 import type { ImovelBanco } from "@/lib/imoveis";
 import { clienteNavegador, PASTA_FOTOS, urlFoto } from "@/lib/supabase";
 import { atualizarSite, botaoPainel, campoPainel } from "./comum";
 
-/** Reduz a foto no navegador (lado maior até 2000 px, WebP) antes de enviar: o Storage grátis rende mais. */
+/**
+ * Reduz a foto no navegador (lado maior até 1600 px, JPEG) antes de enviar: o Storage grátis rende
+ * mais, e JPEG aparece na prévia do link no WhatsApp em qualquer aparelho. O site entrega as
+ * fotos otimizadas (WebP/AVIF) para os visitantes de qualquer forma.
+ */
 async function prepararFoto(arquivo: File): Promise<Blob> {
   const bitmap = await createImageBitmap(arquivo);
-  const escala = Math.min(1, 2000 / Math.max(bitmap.width, bitmap.height));
+  const escala = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * escala);
   canvas.height = Math.round(bitmap.height * escala);
-  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const c2d = canvas.getContext("2d")!;
+  c2d.fillStyle = "#ffffff"; // PNG com transparência vira fundo branco no JPEG
+  c2d.fillRect(0, 0, canvas.width, canvas.height);
+  c2d.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
-  const blob = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, "image/webp", 0.82));
+  const blob = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, "image/jpeg", 0.8));
   if (!blob) throw new Error("O navegador não conseguiu converter a foto.");
   return blob;
 }
@@ -70,6 +77,24 @@ export function EditorImovel({
   const [enviandoFotos, setEnviandoFotos] = useState(0);
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState("");
+  // Dados só da equipe (tabela imoveis_privado): nunca aparecem no site nem para o Jão.
+  const [privado, setPrivado] = useState({ endereco: "", responsavel: "", contato: "", observacoes: "" });
+
+  useEffect(() => {
+    if (!imovel) return;
+    let ativo = true;
+    clienteNavegador()
+      .from("imoveis_privado")
+      .select("endereco, responsavel, contato, observacoes")
+      .eq("imovel_id", imovel.id)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (ativo && data) setPrivado(data);
+      });
+    return () => {
+      ativo = false;
+    };
+  }, [imovel]);
 
   async function enviarFotos(lista: FileList | null) {
     if (!lista?.length) return;
@@ -80,8 +105,8 @@ export function EditorImovel({
     for (const [n, arquivo] of arquivos.entries()) {
       try {
         const blob = await prepararFoto(arquivo);
-        const caminho = `${id}/${Date.now()}-${n}.webp`;
-        const { error } = await sb.storage.from(PASTA_FOTOS).upload(caminho, blob, { contentType: "image/webp", cacheControl: "31536000" });
+        const caminho = `${id}/${Date.now()}-${n}.jpg`;
+        const { error } = await sb.storage.from(PASTA_FOTOS).upload(caminho, blob, { contentType: "image/jpeg", cacheControl: "31536000" });
         if (error) throw new Error(error.message);
         setFotos((f) => [...f, caminho]);
       } catch (e) {
@@ -142,6 +167,11 @@ export function EditorImovel({
     if (error) {
       setSalvando(false);
       return setErro(error.code === "23505" ? `Já existe um imóvel com o código ${linha.codigo}.` : `Não foi possível salvar: ${error.message}`);
+    }
+    const { error: erroPrivado } = await sb.from("imoveis_privado").upsert({ imovel_id: id, ...privado });
+    if (erroPrivado) {
+      setSalvando(false);
+      return setErro(`O imóvel foi salvo, mas o endereço não: ${erroPrivado.message}`);
     }
     if (removidas.length) await sb.storage.from(PASTA_FOTOS).remove(removidas);
     await atualizarSite(sessao);
@@ -259,6 +289,31 @@ export function EditorImovel({
               Publicado no site
             </label>
             <p className="text-[13px] text-concreto">Sem marcar, o imóvel fica como rascunho e só a equipe vê.</p>
+          </div>
+
+          <div className="space-y-4 rounded-[22px] border border-dashed border-mata/25 bg-white p-6">
+            <div>
+              <p className="font-semibold">Só para a equipe</p>
+              <p className="mt-1 text-[13px] text-concreto">Não aparece no site nem para o Jão. Use para organizar a visita.</p>
+            </div>
+            <label className={rotulo}>
+              Endereço completo
+              <input className={campoPainel} value={privado.endereco} onChange={(e) => setPrivado((p) => ({ ...p, endereco: e.target.value }))} placeholder="Rua, número, referência" />
+            </label>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className={rotulo}>
+                Responsável pela visita
+                <input className={campoPainel} value={privado.responsavel} onChange={(e) => setPrivado((p) => ({ ...p, responsavel: e.target.value }))} />
+              </label>
+              <label className={rotulo}>
+                Contato
+                <input className={campoPainel} inputMode="tel" value={privado.contato} onChange={(e) => setPrivado((p) => ({ ...p, contato: e.target.value }))} />
+              </label>
+            </div>
+            <label className={rotulo}>
+              Observações internas
+              <textarea className={`${campoPainel} min-h-20`} value={privado.observacoes} onChange={(e) => setPrivado((p) => ({ ...p, observacoes: e.target.value }))} placeholder="Chave, melhor horário, documentação…" />
+            </label>
           </div>
 
           <div className="rounded-[22px] bg-white p-6">

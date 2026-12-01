@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { EMPRESA, SERVICOS } from "@/content/site";
+import { CATEGORIAS, EMPRESA } from "@/content/site";
 import { linkJao } from "@/lib/whatsapp";
 
 export function Rodape() {
@@ -19,7 +19,7 @@ export function Rodape() {
           <div>
             <p className="rotulo text-white/45">Serviços</p>
             <ul className="mt-5 space-y-2.5 text-[15px]">
-              {SERVICOS.slice(0, 6).map((s) => (
+              {CATEGORIAS.map((s) => (
                 <li key={s.id}>
                   <Link className="transition-colors hover:text-white" href={`/servicos#${s.id}`}>
                     {s.nome}

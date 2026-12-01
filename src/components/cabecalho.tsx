@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { GRUPOS, type GrupoServico, SERVICOS } from "@/content/site";
+import { CATEGORIAS } from "@/content/site";
 import { linkJao } from "@/lib/whatsapp";
 import { VISITA } from "./botao-jao";
 
@@ -13,8 +13,6 @@ const LINKS = [
   { href: "/lotes", rotulo: "Imóveis à venda" },
   { href: "/anuncie", rotulo: "Anuncie seu imóvel" },
 ];
-
-const ORDEM_GRUPOS: GrupoServico[] = ["terreno", "imovel", "imagem"];
 
 /** Páginas que abrem com foto grande: o cabeçalho fica transparente por cima dela. */
 const COM_FOTO = ["/", "/servicos", "/lotes", "/anuncie"];
@@ -86,9 +84,10 @@ export function Cabecalho() {
           <Image src="/logo.png" alt="" width={900} height={388} priority className={`absolute inset-0 h-12 w-auto transition-opacity duration-500 md:h-14 ${sobreFoto ? "opacity-0" : "opacity-100"}`} />
         </Link>
 
-        <nav aria-label="Principal" className="relative hidden items-center gap-9 lg:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-9 lg:flex">
           {/* Serviços: abre o painel ao passar o mouse, ao focar com o teclado ou ao tocar na seta. */}
           <div
+            className="relative"
             onMouseEnter={abrirServicos}
             onMouseLeave={fecharServicos}
             onFocus={abrirServicos}
@@ -114,39 +113,32 @@ export function Cabecalho() {
 
             <div
               id="menu-servicos"
-              className={`absolute left-1/2 top-full w-[min(92vw,820px)] -translate-x-1/2 pt-6 transition-[opacity,transform,visibility] duration-300 ${
-                servicos ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
+              className={`absolute -left-6 top-full w-[340px] pt-5 transition-[opacity,transform,visibility] duration-300 ${
+                servicos ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
               }`}
             >
-              <div className="overflow-hidden rounded-[22px] bg-creme text-tinta shadow-[0_30px_70px_-25px_rgba(21,42,30,0.45)] ring-1 ring-mata/10">
-                <div className="grid grid-cols-3 gap-8 p-8">
-                  {ORDEM_GRUPOS.map((g) => (
-                    <div key={g}>
-                      <p className="rotulo text-concreto">{GRUPOS[g]}</p>
-                      <ul className="mt-4 space-y-1">
-                        {SERVICOS.filter((s) => s.grupo === g).map((s) => (
-                          <li key={s.id}>
-                            <Link
-                              href={`/servicos#${s.id}`}
-                              onClick={() => setServicos(false)}
-                              className="-mx-3 block rounded-xl px-3 py-2 text-[15px] leading-snug transition-colors hover:bg-white hover:text-mata"
-                            >
-                              {s.nome}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+              <div className="rounded-[20px] bg-creme p-2 text-tinta shadow-[0_24px_60px_-24px_rgba(21,42,30,0.45)] ring-1 ring-mata/10">
+                <ul>
+                  {CATEGORIAS.map((c) => (
+                    <li key={c.id}>
+                      <Link
+                        href={`/servicos#${c.id}`}
+                        onClick={() => setServicos(false)}
+                        className="group/item block rounded-[14px] px-4 py-3 transition-colors hover:bg-white"
+                      >
+                        <span className="block text-[15px] font-semibold leading-snug text-tinta group-hover/item:text-mata">{c.nome}</span>
+                        <span className="mt-0.5 block text-[13px] leading-snug text-concreto">{c.inclui}</span>
+                      </Link>
+                    </li>
                   ))}
-                </div>
-                <div className="flex items-center justify-between gap-4 border-t border-mata/10 bg-white/60 px-8 py-4">
-                  <Link href="/servicos" onClick={() => setServicos(false)} className="text-[14px] font-semibold text-mata underline-offset-4 hover:underline">
-                    Ver todos os serviços →
-                  </Link>
-                  <a href={linkJao("Olá! Não sei bem qual serviço preciso.", caminho)} target="_blank" rel="noopener noreferrer" className="text-[14px] text-tinta/70 hover:text-mata">
-                    Não sabe qual? <span className="font-semibold text-mata">Pergunte ao Jão</span>
-                  </a>
-                </div>
+                </ul>
+                <Link
+                  href="/servicos"
+                  onClick={() => setServicos(false)}
+                  className="mt-1 block border-t border-mata/10 px-4 pb-2 pt-3 text-[13px] font-semibold text-mata underline-offset-4 hover:underline"
+                >
+                  Ver todos os serviços →
+                </Link>
               </div>
             </div>
           </div>
@@ -198,25 +190,21 @@ export function Cabecalho() {
               <Seta aberta={servicosCelular} className="!size-6" />
             </button>
             {servicosCelular ? (
-              <div id="servicos-celular" className="space-y-6 pb-6">
-                {ORDEM_GRUPOS.map((g) => (
-                  <div key={g}>
-                    <p className="rotulo text-concreto">{GRUPOS[g]}</p>
-                    <ul className="mt-2">
-                      {SERVICOS.filter((s) => s.grupo === g).map((s) => (
-                        <li key={s.id}>
-                          <Link href={`/servicos#${s.id}`} onClick={() => setAberto(false)} className="block py-2 text-[17px] text-tinta">
-                            {s.nome}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+              <ul id="servicos-celular" className="pb-5">
+                {CATEGORIAS.map((c) => (
+                  <li key={c.id}>
+                    <Link href={`/servicos#${c.id}`} onClick={() => setAberto(false)} className="block py-2.5">
+                      <span className="block text-[17px] text-tinta">{c.nome}</span>
+                      <span className="block text-[13px] text-concreto">{c.inclui}</span>
+                    </Link>
+                  </li>
                 ))}
-                <Link href="/servicos" onClick={() => setAberto(false)} className="inline-block text-[15px] font-semibold text-mata">
-                  Ver todos os serviços →
-                </Link>
-              </div>
+                <li>
+                  <Link href="/servicos" onClick={() => setAberto(false)} className="mt-2 inline-block text-[15px] font-semibold text-mata">
+                    Ver todos os serviços →
+                  </Link>
+                </li>
+              </ul>
             ) : null}
           </div>
           {LINKS.map((l, i) => (
