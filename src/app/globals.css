@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/*
+ * Seu Quintal em Dia — tokens (reformulação inspirada no Green Haven).
+ * Verde da marca na medida, verde profundo institucional, creme e branco de fundo,
+ * cinza para o que é secundário. Títulos em Cormorant Garamond, texto em Manrope.
+ */
+@theme {
+  --color-capim: #00bf63;
+  --color-capim-escuro: #007d41;
+  --color-capim-claro: #d6f3e3;
+  --color-mata: #203d2c;
+  --color-mata-2: #2c4f3b;
+  --color-mata-3: #152a1e;
+  --color-creme: #f4f3ec;
+  --color-creme-2: #e9e7dc;
+  --color-concreto: #777777;
+  --color-tinta: #1c241f;
+  --color-papel: #f4f3ec;
+  --color-nevoa: #e9e7dc;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  --animate-sobe: sobe 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-aparece: aparece 1.4s ease both;
+
+  @keyframes sobe {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes aparece {
+    from {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-creme);
+  color: var(--color-tinta);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Títulos: serifa elegante, peso médio, entrelinha justa. */
+.titulo {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+}
+
+.rotulo {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Vidro dos cartões sobre foto. */
+.vidro {
+  background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Entrada suave ao rolar (só com JavaScript e sem "reduzir movimento"). */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .revela {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.9s ease,
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--atraso, 0ms);
+  }
+  .revela.visivel {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-capim);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

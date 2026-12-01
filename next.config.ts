@@ -1,0 +1,13 @@
+import type { NextConfig } from "next";
+
+const config: NextConfig = {
+  images: {
+    formats: ["image/webp"],
+    remotePatterns: [
+      // Capas dos vídeos do YouTube.
+      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
+    ],
+  },
+};
+
+export default config;
