@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { type Lote, precoTexto, STATUS_TEXTO } from "@/content/lotes";
+import { areaTexto, type Lote, precoTexto, STATUS_TEXTO, TIPO_TEXTO } from "@/content/lotes";
 import { IconeSeta } from "./icones";
 import { LoteAereo } from "./lote-aereo";
 
@@ -20,7 +20,7 @@ export function CartaoLote({ lote, className = "" }: { lote: Lote; className?: s
         </span>
         {lote.exemplo ? <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-[12px] font-semibold text-concreto">Exemplo</span> : null}
         <p className="absolute bottom-4 left-5 text-[13px] font-medium text-white/90">
-          {lote.areaM2.toLocaleString("pt-BR")} m²{lote.dimensoes ? ` · ${lote.dimensoes}` : ""}
+          {[lote.tipo ? TIPO_TEXTO[lote.tipo] : "", areaTexto(lote.areaM2), lote.dimensoes].filter(Boolean).join(" · ")}
         </p>
       </div>
       <div className="flex items-start justify-between gap-4 px-1 pt-5">

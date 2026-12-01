@@ -4,15 +4,18 @@ import { CabecaPagina } from "@/components/cabeca-pagina";
 import { IconeSeta } from "@/components/icones";
 import { Vitrine } from "@/components/vitrine";
 import { FOTOS } from "@/content/fotos";
-import { listarLotes } from "@/content/lotes";
+import { listarImoveis } from "@/lib/imoveis";
 
 export const metadata: Metadata = {
   title: "Imóveis à venda",
   description: "Lotes, terrenos e imóveis à venda em Itaguaí e região, limpos e com manutenção em dia, com fotos e vídeos aéreos.",
 };
 
-export default function Lotes() {
-  const lotes = listarLotes();
+/** A vitrine se atualiza a cada minuto (e na hora, quando a equipe salva no painel). */
+export const revalidate = 60;
+
+export default async function Lotes() {
+  const lotes = await listarImoveis();
   return (
     <>
       <CabecaPagina

@@ -6,35 +6,40 @@ import { CartaoLote } from "@/components/cartao-lote";
 import { Galeria } from "@/components/galeria";
 import { LoteAereo } from "@/components/lote-aereo";
 import { VideoYoutube } from "@/components/video-youtube";
-import { acharLote, listarLotes, precoTexto, STATUS_TEXTO } from "@/content/lotes";
+import { areaTexto, precoTexto, STATUS_TEXTO, TIPO_TEXTO } from "@/content/lotes";
+import { acharImovel, listarImoveis } from "@/lib/imoveis";
 import { EMPRESA } from "@/content/site";
 
-export function generateStaticParams() {
-  return listarLotes().map((l) => ({ codigo: l.codigo }));
+/** Atualiza a página do imóvel a cada minuto (e na hora, quando a equipe salva no painel). */
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  return (await listarImoveis()).map((l) => ({ codigo: l.codigo }));
 }
 
 export async function generateMetadata(props: PageProps<"/lotes/[codigo]">): Promise<Metadata> {
   const { codigo } = await props.params;
-  const lote = acharLote(codigo);
+  const lote = await acharImovel(codigo);
   if (!lote) return { title: "Imóvel não encontrado" };
   return {
     title: `${lote.titulo} — ${lote.bairro}`,
-    description: `${lote.resumo} ${lote.areaM2} m² em ${lote.bairro}, ${lote.cidade}.`,
+    description: [lote.resumo, areaTexto(lote.areaM2) && `${areaTexto(lote.areaM2)} em ${lote.bairro}, ${lote.cidade}.`].filter(Boolean).join(" "),
     openGraph: lote.fotos[0] ? { images: [lote.fotos[0]] } : undefined,
   };
 }
 
 export default async function PaginaLote(props: PageProps<"/lotes/[codigo]">) {
   const { codigo } = await props.params;
-  const lote = acharLote(codigo);
+  const lote = await acharImovel(codigo);
   if (!lote) notFound();
 
   const pagina = `/lotes/${lote.codigo}`;
-  const outros = listarLotes()
+  const outros = (await listarImoveis())
     .filter((l) => l.codigo !== lote.codigo)
     .slice(0, 3);
   const ficha = [
-    { rotulo: "Área", valor: `${lote.areaM2.toLocaleString("pt-BR")} m²` },
+    ...(lote.tipo ? [{ rotulo: "Tipo", valor: TIPO_TEXTO[lote.tipo] }] : []),
+    ...(lote.areaM2 !== null ? [{ rotulo: "Área", valor: areaTexto(lote.areaM2) }] : []),
     ...(lote.dimensoes ? [{ rotulo: "Medidas", valor: lote.dimensoes }] : []),
     { rotulo: "Bairro", valor: lote.bairro },
     { rotulo: "Cidade", valor: lote.cidade },

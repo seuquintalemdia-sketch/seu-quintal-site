@@ -15,8 +15,8 @@ export function Vitrine({ lotes }: { lotes: Lote[] }) {
 
   const lista = useMemo(() => {
     const r = lotes.filter((l) => (status === "todos" || l.status === status) && (cidade === "todas" || l.cidade === cidade));
-    if (ordem === "maior") return [...r].sort((a, b) => b.areaM2 - a.areaM2);
-    if (ordem === "menor") return [...r].sort((a, b) => a.areaM2 - b.areaM2);
+    if (ordem === "maior") return [...r].sort((a, b) => (b.areaM2 ?? 0) - (a.areaM2 ?? 0));
+    if (ordem === "menor") return [...r].sort((a, b) => (a.areaM2 ?? 0) - (b.areaM2 ?? 0));
     return r;
   }, [lotes, status, cidade, ordem]);
 

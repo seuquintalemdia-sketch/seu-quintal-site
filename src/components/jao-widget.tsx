@@ -62,6 +62,9 @@ export function JaoWidget() {
 
   const mensagem = texto.trim() || "Olá! Vim pelo site da Seu Quintal em Dia.";
 
+  // Na área da equipe o Jão não aparece.
+  if (caminho.startsWith("/painel")) return null;
+
   return (
     <div className="fixed bottom-20 right-4 z-50 flex flex-col items-end gap-3 md:right-6">
       {aberto ? (

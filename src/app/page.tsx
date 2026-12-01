@@ -8,7 +8,7 @@ import { IconeSeta } from "@/components/icones";
 import { Rocada } from "@/components/rocada";
 import { VideoYoutube } from "@/components/video-youtube";
 import { FOTOS } from "@/content/fotos";
-import { listarLotes } from "@/content/lotes";
+import { listarImoveis } from "@/lib/imoveis";
 import { TRABALHOS } from "@/content/portfolio";
 import { EMPRESA, FREQUENCIAS, PASSOS, PERGUNTAS, SERVICOS } from "@/content/site";
 import { VIDEOS } from "@/content/videos";
@@ -25,8 +25,11 @@ function Cabeca({ rotulo, titulo, texto, claro = false }: { rotulo: string; titu
   );
 }
 
-export default function Inicio() {
-  const lotes = listarLotes().slice(0, 3);
+/** A vitrine da página inicial se atualiza a cada minuto. */
+export const revalidate = 60;
+
+export default async function Inicio() {
+  const lotes = (await listarImoveis()).slice(0, 3);
 
   return (
     <>

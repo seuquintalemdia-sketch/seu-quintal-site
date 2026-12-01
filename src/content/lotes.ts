@@ -4,13 +4,25 @@
  * a não ser com NEXT_PUBLIC_MOSTRAR_EXEMPLOS=true.
  */
 export type StatusLote = "disponivel" | "reservado" | "vendido";
+export type TipoImovel = "lote" | "terreno" | "casa" | "apartamento" | "sitio" | "comercial";
+
+export const TIPO_TEXTO: Record<TipoImovel, string> = {
+  lote: "Lote",
+  terreno: "Terreno",
+  casa: "Casa",
+  apartamento: "Apartamento",
+  sitio: "Sítio",
+  comercial: "Comercial",
+};
 
 export interface Lote {
   codigo: string;
   titulo: string;
+  tipo?: TipoImovel;
   bairro: string;
   cidade: string;
-  areaM2: number;
+  /** null = não informada. */
+  areaM2: number | null;
   /** "12 x 30 m", quando souber. */
   dimensoes?: string;
   /** Em reais; null = "Valor sob consulta". */
@@ -93,6 +105,11 @@ export function acharLote(codigo: string): Lote | undefined {
 
 export function precoTexto(preco: number | null): string {
   return preco === null ? "Valor sob consulta" : preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+}
+
+/** "360 m²" ou vazio. */
+export function areaTexto(area: number | null): string {
+  return area === null ? "" : `${area.toLocaleString("pt-BR")} m²`;
 }
 
 export const STATUS_TEXTO: Record<StatusLote, string> = { disponivel: "À venda", reservado: "Reservado", vendido: "Vendido" };

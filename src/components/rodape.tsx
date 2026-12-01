@@ -54,7 +54,12 @@ export function Rodape() {
       <div className="mt-16 border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 pb-28 text-sm text-white/45 sm:flex-row sm:justify-between md:px-8">
           <p>© {new Date().getFullYear()} {EMPRESA.nome}</p>
-          <p>Site e atendimento digital: Éden Tecnologia</p>
+          <p className="flex flex-wrap gap-x-5 gap-y-1">
+            <span>Site e atendimento digital: Éden Tecnologia</span>
+            <Link href="/painel" className="transition-colors hover:text-white">
+              Área da equipe
+            </Link>
+          </p>
         </div>
       </div>
     </footer>
