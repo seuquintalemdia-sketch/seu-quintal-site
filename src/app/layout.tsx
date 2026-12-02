@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { Cabecalho } from "@/components/cabecalho";
+import { EntradaEquipe } from "@/components/entrada-equipe";
 import { JaoWidget } from "@/components/jao-widget";
 import { Revelador } from "@/components/revelador";
 import { Rodape } from "@/components/rodape";
@@ -29,9 +30,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-mata focus:px-4 focus:py-2 focus:text-white">
           Pular para o conteúdo
         </a>
-        <Cabecalho />
-        <main id="conteudo">{children}</main>
-        <Rodape />
+        <EntradaEquipe>
+          <Cabecalho />
+          <main id="conteudo">{children}</main>
+          <Rodape />
+        </EntradaEquipe>
         <JaoWidget />
         <Revelador />
       </body>

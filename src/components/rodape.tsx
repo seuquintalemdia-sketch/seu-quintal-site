@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CATEGORIAS, EMPRESA } from "@/content/site";
+import { LinkEquipe } from "./entrada-equipe";
 import { linkJao } from "@/lib/whatsapp";
 
 export function Rodape() {
@@ -32,8 +33,8 @@ export function Rodape() {
             <p className="rotulo text-white/45">Navegue</p>
             <ul className="mt-5 space-y-2.5 text-[15px]">
               <li><Link className="transition-colors hover:text-white" href="/servicos">Todos os serviços</Link></li>
-              <li><Link className="transition-colors hover:text-white" href="/lotes">Imóveis à venda</Link></li>
-              <li><Link className="transition-colors hover:text-white" href="/anuncie">Anuncie seu imóvel</Link></li>
+              <li><LinkEquipe className="transition-colors hover:text-white" href="/lotes">Imóveis à venda</LinkEquipe></li>
+              <li><LinkEquipe className="transition-colors hover:text-white" href="/anuncie">Anuncie seu imóvel</LinkEquipe></li>
               <li><Link className="transition-colors hover:text-white" href="/privacidade">Privacidade</Link></li>
             </ul>
           </div>
@@ -56,9 +57,6 @@ export function Rodape() {
           <p>© {new Date().getFullYear()} {EMPRESA.nome}</p>
           <p className="flex flex-wrap gap-x-5 gap-y-1">
             <span>Site e atendimento digital: Éden Tecnologia</span>
-            <Link href="/painel" className="transition-colors hover:text-white">
-              Área da equipe
-            </Link>
           </p>
         </div>
       </div>

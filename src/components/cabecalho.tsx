@@ -7,11 +7,12 @@ import { useEffect, useRef, useState } from "react";
 import { CATEGORIAS } from "@/content/site";
 import { linkJao } from "@/lib/whatsapp";
 import { VISITA } from "./botao-jao";
+import { useCliqueEquipe } from "./entrada-equipe";
 
 const LINKS = [
-  { href: "/#portfolio", rotulo: "Antes e depois" },
-  { href: "/lotes", rotulo: "Imóveis à venda" },
-  { href: "/anuncie", rotulo: "Anuncie seu imóvel" },
+  { href: "/#portfolio", rotulo: "Antes e depois", equipe: false },
+  { href: "/lotes", rotulo: "Imóveis à venda", equipe: true },
+  { href: "/anuncie", rotulo: "Anuncie seu imóvel", equipe: true },
 ];
 
 /** Páginas que abrem com foto grande: o cabeçalho fica transparente por cima dela. */
@@ -27,6 +28,8 @@ function Seta({ aberta, className = "" }: { aberta: boolean; className?: string 
 
 export function Cabecalho() {
   const caminho = usePathname();
+  // Três cliques seguidos em Imóveis à venda ou Anuncie abrem o login da equipe.
+  const cliqueEquipe = useCliqueEquipe();
   const [aberto, setAberto] = useState(false);
   const [rolou, setRolou] = useState(false);
   const [servicos, setServicos] = useState(false);
@@ -144,7 +147,7 @@ export function Cabecalho() {
           </div>
 
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className={sublinhado(ativo(l.href))}>
+            <Link key={l.href} href={l.href} className={sublinhado(ativo(l.href))} onClick={l.equipe ? cliqueEquipe : undefined}>
               {l.rotulo}
             </Link>
           ))}
