@@ -5,8 +5,13 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
  * a URL do projeto e a chave publishable (ou a anon antiga). A chave secreta nunca entra aqui.
  * Sem elas, o site funciona do mesmo jeito, só que sem imóveis do banco.
  */
-export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
-export const SUPABASE_CHAVE = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
+// Valores públicos do projeto do cliente (já vão para o navegador de qualquer visitante). Ficam aqui
+// como padrão para o site funcionar mesmo sem as variáveis na Netlify; as variáveis, se existirem, valem antes.
+const URL_PADRAO = "https://txpzbdljgnlzdvniexfz.supabase.co";
+const CHAVE_PUBLICA_PADRAO = "sb_publishable_emEce52tg4fdquKcYllwoQ_sDrNkFEU";
+
+export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || URL_PADRAO;
+export const SUPABASE_CHAVE = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || CHAVE_PUBLICA_PADRAO;
 export const supabaseConfigurado = Boolean(SUPABASE_URL && SUPABASE_CHAVE);
 
 export const PASTA_FOTOS = "imoveis";
