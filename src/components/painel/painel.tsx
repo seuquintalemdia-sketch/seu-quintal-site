@@ -9,6 +9,7 @@ import type { ImovelBanco } from "@/lib/imoveis";
 import { clienteNavegador, PASTA_FOTOS, supabaseConfigurado, urlFoto } from "@/lib/supabase";
 import { atualizarSite, botaoPainel, campoPainel } from "./comum";
 import { EditorImovel } from "./editor-imovel";
+import { TrocarSenha } from "./trocar-senha";
 
 export function Painel() {
   const [sessao, setSessao] = useState<Session | null>(null);
@@ -58,8 +59,6 @@ function NaoConfigurado() {
 }
 
 function Entrar() {
-  const [email, setEmail] = useState("");
-  const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
 
@@ -70,20 +69,22 @@ function Entrar() {
         className="mt-8 space-y-4 rounded-[22px] bg-white p-7"
         onSubmit={async (e) => {
           e.preventDefault();
+          // Campos sem estado do React: com "value", a senha seria copiada para o HTML e apareceria ao inspecionar a página.
+          const dados = new FormData(e.currentTarget);
           setEnviando(true);
           setErro("");
-          const { error } = await clienteNavegador().auth.signInWithPassword({ email: email.trim(), password: senha });
+          const { error } = await clienteNavegador().auth.signInWithPassword({ email: String(dados.get("email") ?? "").trim(), password: String(dados.get("senha") ?? "") });
           setEnviando(false);
           if (error) setErro(error.message.includes("Invalid login") ? "E-mail ou senha incorretos." : `Não foi possível entrar: ${error.message}`);
         }}
       >
         <label className="block text-sm font-medium">
           E-mail
-          <input className={campoPainel} type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          <input className={campoPainel} type="email" autoComplete="username" name="email" required />
         </label>
         <label className="block text-sm font-medium">
           Senha
-          <input className={campoPainel} type="password" autoComplete="current-password" required value={senha} onChange={(e) => setSenha(e.target.value)} />
+          <input className={campoPainel} type="password" autoComplete="current-password" name="senha" required />
         </label>
         {erro ? (
           <p className="text-sm text-red-700" role="alert">
@@ -124,6 +125,7 @@ function Imoveis({ sessao }: { sessao: Session }) {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
   const [editando, setEditando] = useState<ImovelBanco | "novo" | null>(null);
+  const [trocandoSenha, setTrocandoSenha] = useState(false);
 
   const carregar = useCallback(async () => {
     const { data, error } = await clienteNavegador()
@@ -173,6 +175,8 @@ function Imoveis({ sessao }: { sessao: Session }) {
     carregar();
   }
 
+  if (trocandoSenha) return <TrocarSenha email={sessao.user.email ?? ""} fechar={() => setTrocandoSenha(false)} />;
+
   if (editando) {
     return (
       <EditorImovel
@@ -192,6 +196,9 @@ function Imoveis({ sessao }: { sessao: Session }) {
       <Cabeca titulo="Imóveis à venda">
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-sm text-concreto">{sessao.user.email}</span>
+          <button type="button" onClick={() => setTrocandoSenha(true)} className={`${botaoPainel} border border-mata/20 text-mata hover:bg-mata hover:text-white`}>
+            Trocar senha
+          </button>
           <button type="button" onClick={() => clienteNavegador().auth.signOut()} className={`${botaoPainel} border border-mata/20 text-mata hover:bg-mata hover:text-white`}>
             Sair
           </button>

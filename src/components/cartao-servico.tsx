@@ -5,7 +5,7 @@ import { linkJao } from "@/lib/whatsapp";
 import { IconeSeta } from "./icones";
 
 /** Cartão editorial de um grupo de serviços: foto, nome em serifa e a conversa com o Jão já no assunto. */
-export function CartaoServico({ categoria, pagina }: { categoria: Categoria; pagina: string }) {
+export function CartaoServico({ categoria }: { categoria: Categoria }) {
   return (
     <article className="group flex flex-col">
       <Link href={`/servicos#${categoria.id}`} className="relative block aspect-[5/6] overflow-hidden rounded-[22px] bg-creme-2">
@@ -25,7 +25,7 @@ export function CartaoServico({ categoria, pagina }: { categoria: Categoria; pag
       </h3>
       <p className="mt-2 text-[15px] leading-relaxed text-tinta/65">{categoria.resumo}</p>
       <a
-        href={linkJao(categoria.mensagem, pagina)}
+        href={linkJao(categoria.mensagem)}
         target="_blank"
         rel="noopener noreferrer"
         className="mt-4 inline-flex items-center gap-2 text-[14px] font-semibold text-mata underline-offset-4 hover:underline"

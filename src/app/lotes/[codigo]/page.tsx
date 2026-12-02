@@ -42,7 +42,6 @@ export default async function PaginaLote(props: PageProps<"/lotes/[codigo]">) {
   const lote = await acharImovel(codigo);
   if (!lote) notFound();
 
-  const pagina = `/lotes/${lote.codigo}`;
   const outros = (await listarImoveis())
     .filter((l) => l.codigo !== lote.codigo)
     .slice(0, 3);
@@ -125,14 +124,12 @@ export default async function PaginaLote(props: PageProps<"/lotes/[codigo]">) {
                   ))}
                 </dl>
                 <BotaoJao
-                  pagina={pagina}
                   texto={`Olá! Tenho interesse no imóvel ${lote.codigo} (${lote.titulo}).`}
                   rotulo="Quero saber mais deste imóvel"
                   variante="mata"
                   className="mt-7 w-full"
                 />
                 <BotaoJao
-                  pagina={pagina}
                   texto={`Olá! Quero agendar uma visita ao imóvel ${lote.codigo} (${lote.titulo}).`}
                   rotulo="Agendar uma visita"
                   variante="contorno"

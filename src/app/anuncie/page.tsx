@@ -30,7 +30,7 @@ export default function Anuncie() {
         }
         texto="Mato alto afasta comprador. A gente prepara o imóvel, faz fotos e vídeo aéreo, publica na nossa vitrine e mantém tudo em dia enquanto ele estiver à venda. Sem exclusividade."
       >
-        <BotaoJao pagina="/anuncie" texto="Olá! Quero anunciar meu imóvel com vocês." rotulo="Conversar com o Jão" />
+        <BotaoJao texto="Olá! Quero anunciar meu imóvel com vocês." rotulo="Conversar com o Jão" />
       </CabecaPagina>
 
       <section className="bg-creme py-24">
@@ -62,7 +62,7 @@ export default function Anuncie() {
             <p className="mt-6 max-w-md text-[17px] leading-relaxed text-tinta/65">
               Conte onde fica o imóvel e como ele está hoje. O Jão tira as dúvidas e marca a visita técnica. Se preferir, preencha os dados ao lado e eles já vão escritos na conversa.
             </p>
-            <BotaoJao pagina="/anuncie#conversa" texto="Olá! Quero anunciar meu imóvel com vocês." rotulo="Conversar com o Jão" variante="mata" className="mt-9" />
+            <BotaoJao texto="Olá! Quero anunciar meu imóvel com vocês." rotulo="Conversar com o Jão" variante="mata" className="mt-9" />
           </div>
           <div className="revela rounded-[26px] bg-creme p-7 md:p-10">
             <h2 className="titulo text-[2rem]">Conte sobre o seu imóvel</h2>

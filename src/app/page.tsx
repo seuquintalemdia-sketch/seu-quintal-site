@@ -50,7 +50,7 @@ export default async function Inicio() {
               Roçagem, limpeza, manutenção e preparação de terrenos, quintais e imóveis. A equipe avalia no local e passa o orçamento certo para o seu caso.
             </p>
             <div className="mt-10 flex animate-sobe flex-wrap gap-3 [animation-delay:360ms]">
-              <BotaoJao pagina="/" texto={VISITA.texto} rotulo={VISITA.rotulo} />
+              <BotaoJao texto={VISITA.texto} rotulo={VISITA.rotulo} />
               <Link href="/servicos" className="inline-flex items-center gap-2 rounded-full border border-white/40 px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white/10">
                 Conheça os serviços
               </Link>
@@ -92,7 +92,7 @@ export default async function Inicio() {
           <div className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {CATEGORIAS.map((s, i) => (
               <div key={s.id} className="revela" style={{ ["--atraso" as string]: `${(i % 3) * 80}ms` }}>
-                <CartaoServico categoria={s} pagina="/#servicos" />
+                <CartaoServico categoria={s} />
               </div>
             ))}
             <div className="revela flex flex-col justify-between rounded-[22px] bg-mata p-8 text-white">
@@ -100,7 +100,7 @@ export default async function Inicio() {
                 <p className="rotulo text-white/55">Não sabe por onde começar?</p>
                 <p className="titulo mt-4 text-[2.2rem]">Conte como está o seu imóvel. O {EMPRESA.assistente} te orienta.</p>
               </div>
-              <BotaoJao pagina="/#servicos" texto="Olá! Não sei bem qual serviço preciso." rotulo={`Perguntar ao ${EMPRESA.assistente}`} variante="claro" className="mt-8 self-start" />
+              <BotaoJao texto="Olá! Não sei bem qual serviço preciso." rotulo={`Perguntar ao ${EMPRESA.assistente}`} variante="claro" className="mt-8 self-start" />
             </div>
           </div>
         </div>
@@ -134,7 +134,7 @@ export default async function Inicio() {
               ))}
             </ul>
             <div className="mt-10 flex flex-wrap items-center gap-6">
-              <BotaoJao pagina="/#valorizacao" texto="Olá! Quero preparar meu imóvel para vender." rotulo="Quero preparar meu imóvel" variante="mata" />
+              <BotaoJao texto="Olá! Quero preparar meu imóvel para vender." rotulo="Quero preparar meu imóvel" variante="mata" />
               <Link href="/anuncie" className="inline-flex items-center gap-2 text-[15px] font-semibold text-mata underline-offset-4 hover:underline">
                 Como funciona o anúncio <IconeSeta className="size-4" />
               </Link>
@@ -162,7 +162,7 @@ export default async function Inicio() {
                 </li>
               ))}
             </ul>
-            <BotaoJao pagina="/#manutencao" texto="Olá! Quero combinar uma manutenção periódica." rotulo="Combinar uma manutenção" variante="claro" className="mt-10" />
+            <BotaoJao texto="Olá! Quero combinar uma manutenção periódica." rotulo="Combinar uma manutenção" variante="claro" className="mt-10" />
           </div>
           <div className="revela relative aspect-[5/4] overflow-hidden rounded-[22px] lg:aspect-[4/5]">
             <Image src={FOTOS.recorrente.src} alt={FOTOS.recorrente.alt} style={{ objectPosition: FOTOS.recorrente.posicao }} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
@@ -196,7 +196,7 @@ export default async function Inicio() {
                 <p className="mt-4 text-[15px] leading-relaxed text-tinta/65">
                   Esta é uma ilustração. As fotos de antes e depois dos nossos trabalhos entram aqui, sempre do mesmo lugar.
                 </p>
-                <BotaoJao pagina="/#portfolio" texto="Olá! Quero ver o antes e depois do meu terreno." rotulo="Quero o meu antes e depois" variante="mata" className="mt-8" />
+                <BotaoJao texto="Olá! Quero ver o antes e depois do meu terreno." rotulo="Quero o meu antes e depois" variante="mata" className="mt-8" />
               </div>
             </div>
           )}
@@ -265,7 +265,7 @@ export default async function Inicio() {
                 <p className="mt-5 text-[17px] leading-relaxed text-white/75">
                   Filmagem com drone para anúncios e acompanhamento de terrenos. Os vídeos dos imóveis e dos nossos trabalhos chegam em breve.
                 </p>
-                <BotaoJao pagina="/#videos" texto="Olá! Quero filmagem com drone do meu imóvel." rotulo="Quero filmagem com drone" variante="claro" className="mt-9" />
+                <BotaoJao texto="Olá! Quero filmagem com drone do meu imóvel." rotulo="Quero filmagem com drone" variante="claro" className="mt-9" />
               </div>
             </div>
           )}
@@ -325,7 +325,7 @@ export default async function Inicio() {
             <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-tinta/65">
               Nosso assistente virtual entende o seu caso, tira dúvidas e marca a visita técnica. Quando precisa, chama uma pessoa da equipe.
             </p>
-            <BotaoJao pagina="/#fim" texto={VISITA.texto} rotulo={VISITA.rotulo} variante="mata" className="mt-10" />
+            <BotaoJao texto={VISITA.texto} rotulo={VISITA.rotulo} variante="mata" className="mt-10" />
           </div>
           <div className="revela rounded-[26px] bg-mata p-6 text-white shadow-[0_40px_80px_-40px_rgba(21,42,30,0.6)] md:p-8" aria-hidden="true">
             <div className="flex items-center gap-3 border-b border-white/10 pb-5">

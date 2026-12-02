@@ -24,7 +24,7 @@ export default function Servicos() {
         }
         texto="Cada terreno é um caso: metragem, vegetação, acesso e o que tem nele mudam o trabalho. Por isso o orçamento sai depois de uma visita técnica."
       >
-        <BotaoJao pagina="/servicos" texto={VISITA.texto} rotulo={VISITA.rotulo} />
+        <BotaoJao texto={VISITA.texto} rotulo={VISITA.rotulo} />
       </CabecaPagina>
 
 
@@ -52,7 +52,7 @@ export default function Servicos() {
                     </li>
                   ))}
                 </ul>
-                <BotaoJao pagina={`/servicos#${c.id}`} texto={c.mensagem} rotulo="Conversar sobre este serviço" variante="mata" className="mt-8" />
+                <BotaoJao texto={c.mensagem} rotulo="Conversar sobre este serviço" variante="mata" className="mt-8" />
               </div>
             </div>
           </section>
@@ -68,7 +68,7 @@ export default function Servicos() {
             </p>
             <p className="mt-5 max-w-lg text-white/70">O {EMPRESA.assistente} marca a visita técnica no melhor horário para você.</p>
           </div>
-          <BotaoJao pagina="/servicos#fim" texto={VISITA.texto} rotulo={VISITA.rotulo} variante="claro" className="revela" />
+          <BotaoJao texto={VISITA.texto} rotulo={VISITA.rotulo} variante="claro" className="revela" />
         </div>
       </section>
     </>

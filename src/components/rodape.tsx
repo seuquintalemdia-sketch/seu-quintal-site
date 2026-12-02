@@ -43,7 +43,7 @@ export function Rodape() {
             <p className="mt-5 text-[15px] leading-relaxed">WhatsApp com o {EMPRESA.assistente}, nosso assistente virtual, que chama a equipe quando precisa.</p>
             <a
               className="mt-3 inline-block text-lg font-semibold text-white transition-colors hover:text-capim"
-              href={linkJao("Olá! Vim pelo site da Seu Quintal em Dia.", "/rodape")}
+              href={linkJao("Olá! Vim pelo site da Seu Quintal em Dia.")}
               target="_blank"
               rel="noopener noreferrer"
             >

@@ -14,17 +14,15 @@ const ESTILOS: Record<VarianteBotao, string> = {
 
 /**
  * Botão comercial: abre o WhatsApp do Jão já com uma primeira mensagem do contexto
- * (serviço, lote, página) e o marcador de origem. Funciona sem JavaScript.
+ * (serviço, lote, página). Funciona sem JavaScript.
  */
 export function BotaoJao({
-  pagina,
   texto = "Olá! Vim pelo site da Seu Quintal em Dia.",
   rotulo = `Fala com o ${EMPRESA.assistente}`,
   variante = "capim",
   icone = true,
   className = "",
 }: {
-  pagina: string;
   texto?: string;
   rotulo?: string;
   variante?: VarianteBotao;
@@ -33,7 +31,7 @@ export function BotaoJao({
 }) {
   return (
     <a
-      href={linkJao(texto, pagina)}
+      href={linkJao(texto)}
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[15px] font-semibold transition-colors duration-300 ${ESTILOS[variante]} ${className}`}

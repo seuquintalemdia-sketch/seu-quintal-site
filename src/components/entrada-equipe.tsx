@@ -44,8 +44,6 @@ export function useCliqueEquipe() {
 
 function JanelaEntrar({ fechar }: { fechar: () => void }) {
   const router = useRouter();
-  const [email, setEmail] = useState("");
-  const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
   const primeiro = useRef<HTMLInputElement>(null);
@@ -93,9 +91,11 @@ function JanelaEntrar({ fechar }: { fechar: () => void }) {
             className="mt-6 space-y-4"
             onSubmit={async (e) => {
               e.preventDefault();
+              // Campos sem estado do React: com "value", a senha seria copiada para o HTML e apareceria ao inspecionar a página.
+              const dados = new FormData(e.currentTarget);
               setEnviando(true);
               setErro("");
-              const { error } = await clienteNavegador().auth.signInWithPassword({ email: email.trim(), password: senha });
+              const { error } = await clienteNavegador().auth.signInWithPassword({ email: String(dados.get("email") ?? "").trim(), password: String(dados.get("senha") ?? "") });
               setEnviando(false);
               if (error) {
                 setErro(error.message.includes("Invalid login") ? "E-mail ou senha incorretos." : "Não foi possível entrar agora. Tente de novo.");
@@ -112,9 +112,8 @@ function JanelaEntrar({ fechar }: { fechar: () => void }) {
                 className="mt-1.5 w-full rounded-xl border border-mata/15 bg-white px-4 py-3 text-[15px] outline-none focus:border-mata"
                 type="email"
                 autoComplete="username"
+                name="email"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
               />
             </label>
             <label className="block text-sm font-medium">
@@ -123,9 +122,8 @@ function JanelaEntrar({ fechar }: { fechar: () => void }) {
                 className="mt-1.5 w-full rounded-xl border border-mata/15 bg-white px-4 py-3 text-[15px] outline-none focus:border-mata"
                 type="password"
                 autoComplete="current-password"
+                name="senha"
                 required
-                value={senha}
-                onChange={(e) => setSenha(e.target.value)}
               />
             </label>
             {erro ? (

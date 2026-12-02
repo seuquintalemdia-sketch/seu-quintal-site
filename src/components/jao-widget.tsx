@@ -13,20 +13,23 @@ function contexto(caminho: string) {
   if (lote) {
     const codigo = decodeURIComponent(lote).toUpperCase();
     return {
+      codigo,
       fala: `Quer saber mais do imóvel ${codigo}? Me conta o que você quer saber que eu te respondo e, se quiser, marco uma visita.`,
       inicial: `Olá! Tenho interesse no imóvel ${codigo}.`,
     };
   }
   if (caminho.startsWith("/anuncie")) {
     return {
+      codigo: "",
       fala: "Vai vender seu imóvel? Me conta onde ele fica e como está hoje que eu explico como funciona o anúncio.",
       inicial: "Olá! Quero anunciar meu imóvel com vocês.",
     };
   }
   if (caminho.startsWith("/lotes")) {
-    return { fala: "Procurando um imóvel? Me conta o que você procura que eu te ajudo.", inicial: "Olá! Estou procurando um imóvel." };
+    return { codigo: "", fala: "Procurando um imóvel? Me conta o que você procura que eu te ajudo.", inicial: "Olá! Estou procurando um imóvel." };
   }
   return {
+    codigo: "",
     fala: "Oi! Me conta o que o seu imóvel precisa que eu te ajudo e marco a visita técnica.",
     inicial: "",
   };
@@ -36,7 +39,7 @@ const SUGESTOES = ["Quero agendar uma visita técnica", "Meu terreno está com m
 
 /**
  * Widget discreto do Jão, em todas as páginas. Não é formulário: a pessoa escreve do jeito
- * dela (ou toca numa sugestão) e a conversa continua com o Jão no WhatsApp, com a página de origem.
+ * dela (ou toca numa sugestão) e a conversa continua com o Jão no WhatsApp.
  */
 export function JaoWidget() {
   const caminho = usePathname();
@@ -60,7 +63,9 @@ export function JaoWidget() {
     return () => document.removeEventListener("keydown", fechar);
   }, [aberto]);
 
-  const mensagem = texto.trim() || "Olá! Vim pelo site da Seu Quintal em Dia.";
+  const escrito = texto.trim() || "Olá! Vim pelo site da Seu Quintal em Dia.";
+  // Na página de um imóvel, o código vai junto mesmo que a pessoa reescreva a mensagem.
+  const mensagem = ctx.codigo && !escrito.toUpperCase().includes(ctx.codigo) ? `${escrito} (imóvel ${ctx.codigo})` : escrito;
 
   // Na área da equipe o Jão não aparece.
   if (caminho.startsWith("/painel")) return null;
@@ -113,7 +118,7 @@ export function JaoWidget() {
               onSubmit={(e) => {
                 e.preventDefault();
                 // A conversa passa para o WhatsApp, já com a mensagem escrita; a janelinha daqui fecha.
-                abrirWhatsApp(linkJao(mensagem, caminho));
+                abrirWhatsApp(linkJao(mensagem));
                 setTexto("");
                 setAberto(false);
               }}

@@ -27,7 +27,7 @@ export function FormularioAnuncio() {
     ]
       .filter(Boolean)
       .join("\n");
-    const url = linkJao(mensagem, "/anuncie");
+    const url = linkJao(mensagem);
     setLink(url);
     abrirWhatsApp(url);
   }
