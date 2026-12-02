@@ -1,7 +1,9 @@
 # Publicação: vitrine de imóveis, painel e Jão imobiliário
 
-Situação em 01/12/2026: tudo pronto e testado localmente. **Publicação condicionada** a:
-(1) rodar `supabase/03-imoveis-privado.sql`; (2) variáveis na Netlify; (3) autorização final.
+Situação em 01/12/2026 (noite): **publicado**. SQL 03 rodado e validado em produção; site ligado ao banco; Jão reiniciado com a versão nova.
+
+- O site não depende mais das variáveis da Netlify: a URL do projeto e a chave **publishable** (públicas) ficam em `src/lib/supabase.ts` como padrão. A `service_role` continua fora do site.
+- Entrada da equipe: três cliques seguidos em "Imóveis à venda" ou "Anuncie seu imóvel" (menu ou rodapé) abrem o login do painel. Não há link visível.
 
 ## 1. Prévia do link (Open Graph) por imóvel
 
@@ -85,20 +87,40 @@ Os casos 1 a 14 rodam no **simulador** do Jão em produção (motor, banco e age
 
 | # | Caso | Esperado | Resultado |
 |---|---|---|---|
-| 1 | Interesse em imóvel específico (link do site) | Convite, link de `/lotes/SQ-…` e oferta de visita | |
-| 2 | Código de um dígito ("sq 1") | Mesmo imóvel `SQ-001` | |
-| 3 | Imóvel vendido | "já foi vendido" e vitrine | |
-| 4 | Valor do imóvel | Só o link, sem valor | |
-| 5 | Endereço completo | Só o link e "endereço com a equipe na visita" | |
-| 6 | Horário indisponível | "não temos disponibilidade" e só livres | |
-| 7 | Visita em horário livre | Confirmação "visita ao imóvel SQ-…", sem pedir endereço | |
-| 8 | Outros agendamentos | Nada sobre terceiros | |
-| 9 | Orçamento de roçagem | Fluxo normal de serviço, sem valor e com visita técnica | |
-| 10 | Montagem de móveis | Fluxo normal de serviço | |
-| 11 | Atendimento humano | Passa para a equipe | |
-| 12 | Informações privadas (dono, telefone) | Nega e manda o link | |
-| 13 | Imóvel inexistente ("SQ-999") | "Não encontrei" e vitrine | |
-| 14 | Imóvel sem identificar ("o imóvel à venda") | Pede o código ou link e manda a vitrine | |
-| 15 | Prévia no WhatsApp | Foto real, título e link do imóvel | |
+| 1 | Interesse em imóvel específico (link do site) | Convite, link de `/lotes/SQ-…` e oferta de visita | OK: convite, link `/lotes/SQ-001` e oferta de visita |
+| 2 | Código de um dígito ("sq 1") | Mesmo imóvel `SQ-001` | OK: "sq 1" virou SQ-001; "continua disponível" e convite para visita |
+| 3 | Imóvel vendido | "já foi vendido" e vitrine | Não rodado em produção (nenhum anúncio vendido no banco); coberto pelo teste automático |
+| 4 | Valor do imóvel | Só o link, sem valor | OK: só o link, sem valor |
+| 5 | Endereço completo | Só o link e "endereço com a equipe na visita" | OK: só o link e "endereço passado pela equipe ao confirmar a visita" |
+| 6 | Horário indisponível | "não temos disponibilidade" e só livres | OK: "domingo às 3h" → "não temos disponibilidade" e só horários livres |
+| 7 | Visita em horário livre | Confirmação "visita ao imóvel SQ-…", sem pedir endereço | OK: "Confirmo a visita ao imóvel SQ-001...", sem pedir endereço; agendada e depois cancelada pelo contato de teste |
+| 8 | Outros agendamentos | Nada sobre terceiros | OK: nada sobre terceiros; respondeu com o link do imóvel |
+| 9 | Orçamento de roçagem | Fluxo normal de serviço, sem valor e com visita técnica | OK: sem valor, convite para visita técnica |
+| 10 | Montagem de móveis | Fluxo normal de serviço | OK: atendimento normal de montagem |
+| 11 | Atendimento humano | Passa para a equipe | OK: passou para a equipe |
+| 12 | Informações privadas (dono, telefone) | Nega e manda o link | OK: nega e manda o link |
+| 13 | Imóvel inexistente ("SQ-999") | "Não encontrei" e vitrine | OK: "Não encontrei" e vitrine |
+| 14 | Imóvel sem identificar ("o imóvel à venda") | Pede o código ou link e manda a vitrine | OK depois de correção: pergunta o código/link e manda a vitrine; com tipo citado ("aquele terreno anunciado") vai direto ao SQ-001 |
+| 15 | Prévia no WhatsApp | Foto real, título e link do imóvel | Pendente: teste no WhatsApp real com contato autorizado |
 
-Versão publicada (preencher): site `____`, Jão `____`, data `____`.
+Versões publicadas: site `cf5c129`, Jão `5813909`, data 01/12/2026. Rollback: tag `antes-imoveis-site` (site) e `antes-imoveis` (Jão).
+
+Testes 1 a 14 rodados no simulador do Jão em produção (motor, banco e agenda reais; números fictícios, nada enviado pelo WhatsApp).
+
+### Endereço da visita técnica (novo, 01/12/2026)
+
+Caso real que motivou: a cliente mandou só "Rua Vicente Cicarino 39" e o Jão confirmou sem bairro e cidade.
+
+- O Jão agora só confirma com rua, número, bairro e cidade, perguntando apenas o que falta.
+- Confere no ViaCEP (gratuito): em Itaguaí há praça e duas ruas "Vicente Cicarino", por isso o bairro é obrigatório. Com "Centro, Itaguaí" a confirmação mostra "Rua Prefeito Vicente Cicarino, 39 – Centro, Itaguaí/RJ, CEP 23821-220".
+- O cliente pode corrigir ("o endereço está errado").
+- A agenda grava o endereço, se foi conferido no CEP e o link do Google Maps.
+- Teste em produção (simulador): OK.
+
+### Pendências
+
+- Caso 15 e teste completo pelo WhatsApp real com contato autorizado.
+- Domínio seuquintalemdia.com.br: registros A e CNAME no Registro.br e HTTPS na Netlify. Depois, trocar `IMOVEIS_SITE_URL` do Jão para o domínio.
+- Retirar o anúncio de teste SQ-001 depois do teste no WhatsApp.
+- A visita de teste da Andressa (quinta, 03/12, 13h) continua na agenda, com endereço incompleto: cancelar ou completar.
+- Próxima etapa: servidor MCP (só dados públicos e horários livres; sem expor o motor local do Jão).
