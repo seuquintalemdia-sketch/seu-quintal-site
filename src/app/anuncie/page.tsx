@@ -60,13 +60,13 @@ export default function Anuncie() {
               Prefere conversar? <em>O Jão te explica tudo.</em>
             </h2>
             <p className="mt-6 max-w-md text-[17px] leading-relaxed text-tinta/65">
-              Conte onde fica o imóvel e como ele está hoje. O Jão tira as dúvidas e marca a visita técnica. Se preferir, deixe os dados ao lado que a gente responde pelo WhatsApp.
+              Conte onde fica o imóvel e como ele está hoje. O Jão tira as dúvidas e marca a visita técnica. Se preferir, preencha os dados ao lado e eles já vão escritos na conversa.
             </p>
             <BotaoJao pagina="/anuncie#conversa" texto="Olá! Quero anunciar meu imóvel com vocês." rotulo="Conversar com o Jão" variante="mata" className="mt-9" />
           </div>
           <div className="revela rounded-[26px] bg-creme p-7 md:p-10">
             <h2 className="titulo text-[2rem]">Conte sobre o seu imóvel</h2>
-            <p className="mt-2 text-tinta/65">A gente retorna pelo WhatsApp para marcar a visita.</p>
+            <p className="mt-2 text-tinta/65">Os dados seguem para o Jão no WhatsApp, que marca a visita.</p>
             <FormularioAnuncio />
           </div>
         </div>

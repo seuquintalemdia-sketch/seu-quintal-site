@@ -4,7 +4,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { EMPRESA } from "@/content/site";
-import { linkJao } from "@/lib/whatsapp";
+import { abrirWhatsApp, linkJao } from "@/lib/whatsapp";
 import { IconeWhatsApp } from "./icones";
 
 /** O que o Jão diz e sugere em cada página (a conversa de verdade continua no WhatsApp). */
@@ -112,7 +112,10 @@ export function JaoWidget() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                window.open(linkJao(mensagem, caminho), "_blank", "noopener,noreferrer");
+                // A conversa passa para o WhatsApp, já com a mensagem escrita; a janelinha daqui fecha.
+                abrirWhatsApp(linkJao(mensagem, caminho));
+                setTexto("");
+                setAberto(false);
               }}
             >
               <label htmlFor={`${idPainel}-texto`} className="sr-only">
